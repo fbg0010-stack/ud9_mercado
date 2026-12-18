@@ -18,7 +18,6 @@ $alto  = count($gasto) * $altoBarra + 10;
 
 require __DIR__ . '/vistas/cabecera.php';
 ?>
-<div class="columnas">
 <section>
     <h2>1 · SVG generado con PHP</h2>
     <p>El servidor calcula cada barra y envía el dibujo ya hecho. No necesita JavaScript.</p>
@@ -32,29 +31,7 @@ require __DIR__ . '/vistas/cabecera.php';
         <?php endforeach; ?>
     </svg>
 </section>
-<section>
-    <h2>2 · Chart.js (biblioteca en el cliente)</h2>
-    <p>PHP solo envía los datos en JSON; el navegador dibuja la gráfica en un <code>&lt;canvas&gt;</code>.</p>
-    <canvas id="grafica" height="260"></canvas>
-</section>
-</div>
 
-<h2>Los datos que PHP le pasa a JavaScript</h2>
+<h2>Unidades vendidas por tipo</h2>
 <pre><?= e(json_encode($porTipo, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) ?></pre>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script>
-    const datos = <?= json_encode($porTipo, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;
-    new Chart(document.getElementById('grafica'), {
-        type: 'doughnut',
-        data: {
-            labels: Object.keys(datos),
-            datasets: [{
-                label: 'Unidades vendidas',
-                data: Object.values(datos).map(Number),
-                backgroundColor: ['#111', '#555', '#888', '#bbb']
-            }]
-        }
-    });
-</script>
 <?php require __DIR__ . '/vistas/pie.php';
