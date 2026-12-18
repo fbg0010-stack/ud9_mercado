@@ -27,7 +27,7 @@ require __DIR__ . '/vistas/cabecera.php';
             $y = $i * $altoBarra + 5;
             $w = (int) round(($ancho - $margen - 60) * $fila['gastado'] / $max); ?>
             <text x="<?= $margen - 8 ?>" y="<?= $y + 20 ?>" text-anchor="end" font-size="14"><?= e($fila['nombre']) ?></text>
-            <rect x="<?= $margen ?>" y="<?= $y ?>" width="<?= $w ?>" height="<?= $altoBarra - 8 ?>" fill="#b8860b" rx="4"/>
+            <rect x="<?= $margen ?>" y="<?= $y ?>" width="<?= $w ?>" height="<?= $altoBarra - 8 ?>" fill="#333"/>
             <text x="<?= $margen + $w + 6 ?>" y="<?= $y + 20 ?>" font-size="14"><?= e($fila['gastado']) ?></text>
         <?php endforeach; ?>
     </svg>
@@ -44,13 +44,16 @@ require __DIR__ . '/vistas/cabecera.php';
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script>
-    // json_encode con JSON_HEX_TAG evita que un dato con "</script>" rompa la página
     const datos = <?= json_encode($porTipo, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;
     new Chart(document.getElementById('grafica'), {
         type: 'doughnut',
         data: {
             labels: Object.keys(datos),
-            datasets: [{ label: 'Unidades vendidas', data: Object.values(datos).map(Number) }]
+            datasets: [{
+                label: 'Unidades vendidas',
+                data: Object.values(datos).map(Number),
+                backgroundColor: ['#111', '#555', '#888', '#bbb']
+            }]
         }
     });
 </script>
