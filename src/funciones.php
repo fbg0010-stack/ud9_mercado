@@ -16,7 +16,7 @@ final class Pendiente extends LogicException {}
 set_exception_handler(function (Throwable $ex): void {
     http_response_code(500);
     $esPendiente = $ex instanceof Pendiente;
-    echo '<!DOCTYPE html><meta charset="UTF-8"><main>';
+    echo '<!DOCTYPE html><meta charset="UTF-8"><link rel="stylesheet" href="estilo.css"><main>';
     echo '<h1>' . ($esPendiente ? 'Falta por programar' : 'Error') . '</h1>';
     echo '<p class="aviso ' . ($esPendiente ? 'info' : 'error') . '">' . htmlspecialchars($ex->getMessage(), ENT_QUOTES, 'UTF-8') . '</p>';
     echo '<p><code>' . htmlspecialchars(basename($ex->getFile()), ENT_QUOTES, 'UTF-8') . ':' . $ex->getLine() . '</code> · <a href="index.php">Volver</a></p></main>';

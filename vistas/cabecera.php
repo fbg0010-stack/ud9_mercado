@@ -8,6 +8,7 @@ $actual = basename($_SERVER['SCRIPT_NAME']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titulo) ?> · Mercado del Gremio</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header>
