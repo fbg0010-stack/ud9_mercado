@@ -46,7 +46,7 @@ require __DIR__ . '/vistas/cabecera.php';
             <td><?= e($o['nombre']) ?></td>
             <td><?= e($o['tipo']) ?></td>
             <td><?= e($o['rareza']) ?></td>
-            <td class="num"><?= e($o['precio']) ?> 🪙</td>
+            <td class="num"><?= e($o['precio']) ?> oro</td>
             <td class="num <?= $o['stock'] == 0 ? 'agotado' : '' ?>"><?= $o['stock'] == 0 ? 'Agotado' : e($o['stock']) ?></td>
         </tr>
     <?php endforeach; ?>

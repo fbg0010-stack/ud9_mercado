@@ -36,7 +36,7 @@ require __DIR__ . '/vistas/cabecera.php';
 ?>
 <div class="columnas">
     <section class="peligro-caja">
-        <h2>❌ Login inseguro (como en el temario)</h2>
+        <h2>Login inseguro (como en el temario)</h2>
         <p>Tabla <code>legado_usuarios</code>: contraseñas en claro y SQL concatenado.</p>
         <form class="bloque" method="post">
             <input type="hidden" name="form" value="inseguro">
@@ -58,7 +58,7 @@ require __DIR__ . '/vistas/cabecera.php';
     </section>
 
     <section>
-        <h2>✅ Login seguro</h2>
+        <h2>Login seguro</h2>
         <p>Tabla <code>aventureros</code>: sentencia preparada + <code>password_verify()</code>.
            Usuarios: <code>brunilda</code>, <code>elira</code>, <code>tomas</code>… Contraseña: <code>gremio123</code>.</p>
         <form class="bloque" method="post">

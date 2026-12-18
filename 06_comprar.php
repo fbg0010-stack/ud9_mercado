@@ -37,12 +37,12 @@ require __DIR__ . '/vistas/cabecera.php';
 <form class="linea" method="post">
     <label>Aventurero
         <select name="aventurero"><?php foreach ($aventureros as $a): ?>
-            <option value="<?= e($a['id']) ?>" <?= $a['id'] == $ultima['aventurero'] ? 'selected' : '' ?>><?= e($a['nombre']) ?> (<?= e($a['oro']) ?> 🪙)</option><?php endforeach; ?>
+            <option value="<?= e($a['id']) ?>" <?= $a['id'] == $ultima['aventurero'] ? 'selected' : '' ?>><?= e($a['nombre']) ?> (<?= e($a['oro']) ?> oro)</option><?php endforeach; ?>
         </select>
     </label>
     <label>Objeto
         <select name="objeto"><?php foreach ($objetos as $o): ?>
-            <option value="<?= e($o['id']) ?>" <?= $o['id'] == $ultima['objeto'] ? 'selected' : '' ?>><?= e($o['nombre']) ?> · <?= e($o['precio']) ?> 🪙 · quedan <?= e($o['stock']) ?></option><?php endforeach; ?>
+            <option value="<?= e($o['id']) ?>" <?= $o['id'] == $ultima['objeto'] ? 'selected' : '' ?>><?= e($o['nombre']) ?> · <?= e($o['precio']) ?> oro · quedan <?= e($o['stock']) ?></option><?php endforeach; ?>
         </select>
     </label>
     <label>Cantidad <input type="number" name="cantidad" min="1" value="<?= e($ultima['cantidad']) ?>" style="width:5rem"></label>
@@ -81,5 +81,5 @@ require __DIR__ . '/vistas/cabecera.php';
     <li>Marca también <em>SIN transacción</em>: el aventurero pierde el oro y no recibe nada. Ese es el problema que resuelven las transacciones.</li>
     <li>Intenta comprar la <em>Brújula encantada</em> (stock 0) o el <em>Elixir del fénix</em> con Lío (95 de oro).</li>
 </ol>
-<p><a href="restaurar.php">↺ Restaurar los datos iniciales</a></p>
+<p><a href="restaurar.php">Restaurar los datos iniciales</a></p>
 <?php require __DIR__ . '/vistas/pie.php';

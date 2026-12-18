@@ -8,11 +8,10 @@ $actual = basename($_SERVER['SCRIPT_NAME']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titulo) ?> · Mercado del Gremio</title>
-    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header>
-    <a class="marca" href="index.php">⚔️ Mercado del Gremio</a>
+    <a class="marca" href="index.php">Mercado del Gremio</a>
     <?php if (isset($_SESSION['aventurero'])): ?>
         <span class="sesion">Sesión: <strong><?= e($_SESSION['aventurero']['nombre']) ?></strong>
             · <a href="05_login.php?salir=1">Salir</a></span>

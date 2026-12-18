@@ -56,7 +56,7 @@ require __DIR__ . '/vistas/cabecera.php';
     <section>
         <h2>Exportar compras (fputcsv)</h2>
         <p>Descarga todas las compras en un CSV que se abre directamente en Excel.</p>
-        <p><a href="exportar_compras.php"><button type="button">⬇ Descargar compras.csv</button></a></p>
+        <p><a href="exportar_compras.php"><button type="button">Descargar compras.csv</button></a></p>
     </section>
 </div>
 
