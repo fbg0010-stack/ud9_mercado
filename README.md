@@ -14,7 +14,7 @@ Práctica de acceso a datos con PHP, PDO y MySQL de la unidad 9.
 - Consultas con filtros y CRUD de objetos en `modelo/ObjetoModelo.php`.
 - Login seguro con `password_verify()` en `modelo/AventureroModelo.php`.
 - Compra con transacción e importación de CSV en `modelo/MercadoModelo.php`.
-- Preguntas y capturas en `RESPUESTAS.md`.
+- Respuestas de la práctica en `RESPUESTAS.md`.
 
 ## Usuarios de prueba
 

@@ -22,15 +22,6 @@
 - **¿Qué ha pasado al marcar *Simular fallo* + *SIN transacción*?**
   Que al no haber transacción, cada `UPDATE` se guarda al instante en la base de datos. Cuando se resta el oro al aventurero y justo después salta el error simulado, no hay `rollBack()` que deshaga ese cambio, así que Lío pierde el oro pero no se resta el stock ni recibe el objeto. Con transacción se deshace todo y el oro no cambia.
 
-## Capturas de funcionamiento
-
-- Paso 1: *(poner captura)*
-- Paso 2: *(poner captura)*
-- Paso 4: *(poner captura)*
-- Paso 5: *(poner captura)*
-- Paso 6: *(poner captura)*
-- Paso 7: *(poner captura)*
-
 ## Qué me ha costado más y cómo lo he resuelto
 
 Lo que más me costó al principio fue controlar bien la transacción en la compra y el tema de quitar el BOM al leer el CSV para que coincidiera la cabecera, pero probando paso a paso con la guía y viendo los mensajes de error en pantalla se entiende bien.
