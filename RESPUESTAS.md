@@ -1,27 +1,22 @@
-# Respuestas UD9 - Mercado del Gremio
+# Respuestas UD9
 
-## Paso 3: Modos de fetch
+## Paso 3 (modos de fetch)
 
-1. **Con `FETCH_NUM`, ¿qué índice tiene la primera columna? ¿Es correcto `$row[1]`?**
-   No es correcto. En PHP los arrays numéricos empiezan en 0, así que la primera columna es `$row[0]` y la segunda `$row[1]`.
+1. Con FETCH_NUM la primera columna es la 0 (`$row[0]`), no la 1. En PHP los arrays empiezan en 0, así que `$row[1]` sería la segunda columna.
+2. Para un `<select>` con id y nombre usaría `PDO::FETCH_KEY_PAIR` con `fetchAll`, porque te devuelve directamente el id como clave y el nombre como valor.
 
-2. **¿Qué modo usarías para rellenar un `<select>` con id y nombre?**
-   Usaría `PDO::FETCH_KEY_PAIR` (con `fetchAll(PDO::FETCH_KEY_PAIR)`), porque devuelve directamente un array con el `id` como clave y el `nombre` como valor.
+## Paso 5 (inyección SQL y login seguro)
 
-## Paso 5: Inyección SQL y login seguro
+En el login inseguro entra porque el texto del formulario se mete directo en el SQL:
+- Con `admin' -- `, la comilla cierra el nombre y el `-- ` comenta el resto de la consulta, así que no comprueba la contraseña.
+- Con `' OR '1'='1`, la condición siempre da verdadero aunque la contraseña esté mal y te deja entrar con el primer usuario.
 
-- **¿Por qué entra el login inseguro con `admin' -- ` y con `' OR '1'='1`?**
-  Porque el texto que escribimos se pega directamente dentro de la consulta SQL:
-  - Con `admin' -- `, la comilla cierra el usuario `'admin'` y el `-- ` comenta todo lo que viene detrás, así que MySQL ignora la comprobación de la contraseña.
-  - Con `' OR '1'='1`, como `'1'='1'` siempre es verdad, la condición del `WHERE` se cumple aunque no sepamos la contraseña y devuelve el primer usuario de la tabla.
+En el login seguro no pasa porque la consulta va preparada (MySQL toma lo que escribes como un texto normal, no como SQL) y luego la contraseña se comprueba en PHP con `password_verify()`.
 
-  En el login seguro esto no pasa porque usamos una sentencia preparada (MySQL busca literalmente ese texto como dato, no como código SQL) y la contraseña se comprueba aparte en PHP con `password_verify()`.
+## Paso 6 (transacciones)
 
-## Paso 6: La compra como transacción
+Al marcar simular fallo y sin transacción, cada consulta se guarda al momento. Cuando resta el oro y luego salta el fallo, ese cambio ya se ha quedado guardado y no hay rollback para echarlo atrás, así que Lío pierde el oro y no le dan el objeto. Con transacción se deshace todo y el oro sigue igual.
 
-- **¿Qué ha pasado al marcar *Simular fallo* + *SIN transacción*?**
-  Que al no haber transacción, cada `UPDATE` se guarda al instante en la base de datos. Cuando se resta el oro al aventurero y justo después salta el error simulado, no hay `rollBack()` que deshaga ese cambio, así que Lío pierde el oro pero no se resta el stock ni recibe el objeto. Con transacción se deshace todo y el oro no cambia.
+## Qué me ha costado más
 
-## Qué me ha costado más y cómo lo he resuelto
-
-Lo que más me costó al principio fue controlar bien la transacción en la compra y el tema de quitar el BOM al leer el CSV para que coincidiera la cabecera, pero probando paso a paso con la guía y viendo los mensajes de error en pantalla se entiende bien.
+Lo que más me costó fue la parte de la transacción de la compra y quitar el BOM al principio del CSV para que no fallara la cabecera, pero probándolo paso a paso se ve claro.
